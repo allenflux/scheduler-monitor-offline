@@ -1,0 +1,13 @@
+[project]
+name = "scheduler-monitor-offline"
+description = "Offline-ready, memory-guarded ComfyUI custom node pack (scheduler-monitor) with zero startup pip/network side effects and preflight RAM/VRAM OOM guards."
+version = "1.0.2"
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/allenflux/scheduler-monitor-offline"
+
+[tool.comfy]
+PublisherId = "thirdparty"
+DisplayName = "scheduler-monitor (Offline)"
+Icon = ""
