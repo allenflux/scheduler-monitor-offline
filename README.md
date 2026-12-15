@@ -1,40 +1,62 @@
-<h1 align="center"><img width="100%" src="docs-cn/art/header.svg" alt="Scheduler Monitor · 对照节点耗时与显存变化定位瓶颈"></h1>
+# Scheduler Monitor
 
-<p align="center"><a href="#catalog"><img src="docs-cn/art/catalog.svg" alt="节点索引" width="144"></a>　<a href="#install"><img src="docs-cn/art/setup.svg" alt="安装指南" width="144"></a></p>
+简体中文 · [English](README.en.md)
 
-在配置上报服务后自动采集工作流执行事件、节点耗时和 GPU 指标。通过时间线定位耗时较长的步骤，并结合显存和利用率变化分析任务异常。
+## 简介
 
-## 使用示例
+在 ComfyUI 运行工作流时采集耗时和显存数据，帮助定位瓶颈。当前默认镜像暂不包含此扩展。
 
-![配置事件上报地址 → 启动并运行工作流 → 收集各节点耗时 → 对照显存定位瓶颈](docs-cn/art/workflow.svg)
+**主要功能**
+
+- 记录工作流执行事件和各阶段耗时
+- 采集 GPU 运行指标
+- 异步排队上报，失败时可重试
+
+<a name="catalog"></a>
+
+[查看参数与接线图](#ports)
+
+## 示例
+
+<details>
+<summary>对照耗时和显存定位瓶颈</summary>
+
+相关节点　[Scheduler Monitor (Auto)](#node-1)
+
+![对照耗时和显存定位瓶颈](docs-cn/art/workflow.svg)
+
+![Scheduler Monitor (Auto) 接线图](docs-cn/art/node-001.svg)
+
+</details>
+
+## 使用方法
+
+配置上报服务后，选一份常用工作流连续运行两次。对照每个节点的时间戳和显存曲线，区分首次加载耗时和重复推理耗时。
 
 <a name="install"></a>
 
-## 安装与定位
+## 安装
 
-接口参考版本 **1.0.6**　·　**1** 个节点　·　部署基线 **Linux x86_64 / Python 3.12 / ComfyUI 0.48.1**
+此扩展暂不加入默认镜像，以下命令仅供单独安装。
 
-配置好对应的 Registry 后，执行以下命令。`--no-deps` 会跳过依赖安装，运行时使用镜像和包内提供的依赖。
+先安装 [ComfyUI](https://github.com/Comfy-Org/ComfyUI) 和 `comfy-cli`，将 CLI 指向提供此版本的 Registry。
 
 ```bash
 comfy node install scheduler-monitor-offline@1.0.6 --mode local --no-deps --exit-on-fail
 ```
 
-重启 ComfyUI 后，在画布上双击并搜索 **Scheduler Monitor (Auto)**。导入 API 工作流时，用下表中的 `class_type` 核对节点标识。
+`--no-deps` 会跳过依赖安装，运行时使用镜像和包中已有的依赖。重启 ComfyUI 后加载扩展。
 
-<a name="catalog"></a>
+参考环境为 Linux x86_64、Python 3.12 和 ComfyUI 0.48.1。
 
-## 节点索引
+<a name="ports"></a>
 
-点击节点名查看接线图。实线表示必填输入或输出，虚线表示可选输入。`COMBO` 表示下拉选择。端口较多时，图中每组展示前四项，完整顺序见图下方的表格。
-
-| 节点接线图 | 工作流 class_type | 必填 / 可选 | 输出类型 |
-|:---|:---|---:|:---|
-| [Scheduler Monitor (Auto)](#node-1) | `SchedulerMonitorNode` | 0 / 0 | 执行终点 |
+## 参数与接线图
 
 <a name="node-1"></a>
 
-### Scheduler Monitor (Auto)
+<details>
+<summary>Scheduler Monitor (Auto)</summary>
 
 工作流标识 `SchedulerMonitorNode`　·　菜单 `utils`
 
@@ -42,13 +64,13 @@ comfy node install scheduler-monitor-offline@1.0.6 --mode local --no-deps --exit
 
 可作为工作流执行终点。
 
-## 参考资料
+</details>
 
-[打包说明](PACKAGING.md)　 / 　[原版说明](#original)
+---
+
+[打包说明](PACKAGING.md)
 
 <a name="original"></a>
-
-## 原版说明
 
 <details>
 <summary>展开查看原有文档、来源与版本说明</summary>
